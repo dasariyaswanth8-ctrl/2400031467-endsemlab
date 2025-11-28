@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Birthday Reminder</title>
+  <style>
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #333;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 4px;
+      margin-top: 5px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Birthday Reminder</h2>
+
+  <script>
+    // Student list with date of birth (YYYY-MM-DD)
+    const students = [
+      { name: "Rahul", dob: "2003-11-28" },
+      { name: "Anita", dob: "2004-05-10" },
+      { name: "Kiran", dob: "2002-11-28" }
+    ];
+
+    function checkBirthdaysToday() {
+      const today = new Date();
+      const todayDay = today.getDate();
+      const todayMonth = today.getMonth(); // 0‑based
+
+      students.forEach(student => {
+        const dob = new Date(student.dob);
+        if (dob.getDate() === todayDay && dob.getMonth() === todayMonth) {
+          showToast("Today is " + student.name + "'s birthday!");
+        }
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 4000);
+    }
+
+    // Run on page load
+    checkBirthdaysToday();
+  </script>
+</body>
+</html>
